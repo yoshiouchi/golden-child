@@ -1,11 +1,8 @@
-# Use the golden base image hosted in GAR
-FROM australia-southeast1-docker.pkg.dev/sysdig-20240916/golden-base/golden-base:1.0.0
+# Now based on Debian golden base v1.0.1
+FROM australia-southeast1-docker.pkg.dev/sysdig-20240916/golden-base/golden-base:1.0.1
 
-# Add something trivial so it’s clearly a different image
-RUN echo "This image is based on the Bullish Golden Base" > /app/NOTICE.txt
-
-# Copy script with correct owner (and mode if your Docker supports it)
-# If --chmod isn't supported in your Docker version, drop it; --chown is enough.
+# Keep something trivial + script
+RUN echo "Child built on Bullish Golden Base v1.0.1" > /app/NOTICE.txt
 COPY --chown=app:app --chmod=0755 hello.sh /app/hello.sh
-
 CMD ["/app/hello.sh"]
+
